@@ -29,7 +29,7 @@ d("RLS + RPCs", () => {
 
   it("anon lee recetas publicadas pero no borradores", async () => {
     const { data } = await anon.from("recipe").select("slug");
-    const slugs = (data ?? []).map((r) => r.slug);
+    const slugs = (data ?? []).map((r: { slug: string }) => r.slug);
     expect(slugs).toContain("rls-test-pub");
     expect(slugs).not.toContain("rls-test-draft");
   });
