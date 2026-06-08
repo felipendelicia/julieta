@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Propuesta de diseño — Blog de cocina de Julieta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root { --ink:#2A2320; --muted:#6B5E55; --accent:#C65D3B; --olive:#6B7042; --cream:#FBF4E9; --line:#E7DFD4; }
+  html { font-family:'Inter',system-ui,sans-serif; color:var(--ink); font-size:11pt; line-height:1.55; }
+  h1,h2,h3,h4 { font-family:'Fraunces',serif; line-height:1.12; }
+  p { margin:0 0 9px; }
+  .muted { color:var(--muted); }
+  .section { break-before: page; padding-top:4px; }
+  .eyebrow { font-size:9pt; letter-spacing:3px; text-transform:uppercase; color:var(--accent); font-weight:700; font-family:'Inter'; margin-bottom:6px; }
+  h2.title { font-size:24pt; font-weight:900; letter-spacing:-.5px; margin-bottom:4px; }
+  .lead { color:var(--muted); font-size:11.5pt; max-width:150mm; margin-bottom:18px; }
+  hr { border:0; border-top:1px solid var(--line); margin:16px 0; }
+
+  /* ---------- COVER ---------- */
+  .cover { height: 251mm; background:linear-gradient(160deg,#FBF4E9 0%,#F3E3CF 55%,#EBD3B6 100%); border-radius:6px; padding:26mm 22mm; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+  .cover .blob { position:absolute; border-radius:50%; filter:blur(2px); opacity:.55; }
+  .cover .b1 { width:120mm;height:120mm; background:radial-gradient(circle,#E0A458,transparent 70%); top:-30mm; right:-30mm; }
+  .cover .b2 { width:90mm;height:90mm; background:radial-gradient(circle,#C65D3B,transparent 70%); bottom:-20mm; left:-25mm; opacity:.35; }
+  .cover .kit { font-size:9pt; letter-spacing:4px; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .cover h1 { font-size:44pt; font-weight:900; letter-spacing:-1px; margin-top:auto; max-width:150mm; }
+  .cover h1 em { font-style:italic; color:var(--accent); }
+  .cover .sub { font-size:13pt; color:var(--muted); margin-top:10px; max-width:120mm; }
+  .cover .foot { margin-top:auto; display:flex; gap:22px; font-size:9.5pt; color:var(--muted); border-top:1px solid rgba(0,0,0,.12); padding-top:12px; }
+  .cover .foot b { color:var(--ink); display:block; font-family:'Inter'; font-weight:700; }
+  .emoji-row { font-size:22pt; letter-spacing:8px; margin-top:14px; }
+
+  /* ---------- MOCKUPS ---------- */
+  .dir { border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:16px; break-inside:avoid; }
+  .dir-tag { display:flex; align-items:center; gap:10px; padding:10px 16px; background:#1c1c1c; color:#fff; }
+  .dir-tag .letter { width:24px;height:24px;border-radius:50%;background:#fff;color:#1c1c1c;display:grid;place-items:center;font-weight:700;font-family:'Inter';font-size:12pt; }
+  .dir-tag .nm { font-weight:700; font-family:'Inter'; font-size:12pt; }
+  .dir-tag .vb { color:#bbb; font-size:9.5pt; }
+  .mini { padding:0; }
+  .m-nav { display:flex; align-items:center; padding:11px 18px; }
+  .m-brand { font-weight:700; }
+  .m-menu { margin-left:auto; display:flex; gap:14px; font-size:8pt; }
+  .m-hero { display:grid; grid-template-columns:1.2fr .8fr; gap:14px; padding:4px 18px 14px; }
+  .m-photo { border-radius:9px; display:grid; place-items:center; font-size:34pt; min-height:34mm; }
+  .m-copy { display:flex; flex-direction:column; justify-content:center; gap:6px; }
+  .m-kick { font-size:7.5pt; letter-spacing:1.5px; text-transform:uppercase; font-weight:700; }
+  .m-copy h3 { font-size:16pt; }
+  .m-meta { font-size:8pt; opacity:.7; }
+  .m-btn { align-self:flex-start; padding:6px 14px; border-radius:999px; font-size:8pt; font-weight:600; font-family:'Inter'; }
+  .m-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:11px; padding:2px 18px 12px; }
+  .m-card .m-photo { min-height:20mm; font-size:22pt; }
+  .m-card h4 { font-size:9.5pt; margin-top:6px; }
+  .m-sw { display:flex; align-items:center; padding:10px 18px 14px; gap:7px; border-top:1px solid rgba(0,0,0,.05); }
+  .m-sw .sw { width:24px;height:24px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
+  .m-fonts { font-size:8pt; color:#888; margin-left:6px; font-family:'Inter'; line-height:1.4; }
+  .m-fonts b { color:#555; }
+
+  .dir-a .mini{background:#FBF4E9;color:#3A2E26;font-family:'Nunito Sans',sans-serif;}
+  .dir-a .m-brand{font-family:'Fraunces',serif;font-weight:900;color:#C65D3B;font-size:13pt;}
+  .dir-a .m-menu{color:#6B5848;} .dir-a .m-kick{color:#6B7042;}
+  .dir-a .m-copy h3,.dir-a .m-card h4{font-family:'Fraunces',serif;font-weight:600;color:#3A2E26;}
+  .dir-a .m-btn{background:#C65D3B;color:#FBF4E9;}
+  .dir-a .m-photo{background:linear-gradient(135deg,#E8C9A0,#C65D3B);color:#FBF4E9;}
+  .dir-a .m-card:nth-child(2) .m-photo{background:linear-gradient(135deg,#CDD6A8,#6B7042);}
+  .dir-a .m-card:nth-child(3) .m-photo{background:linear-gradient(135deg,#F0CE8E,#E0A458);}
+
+  .dir-b .mini{background:#fff;color:#1A1A1A;font-family:'Inter',sans-serif;}
+  .dir-b .m-brand{font-family:'Poppins',sans-serif;font-weight:700;}
+  .dir-b .m-brand em{color:#FF6B54;font-style:normal;}
+  .dir-b .m-menu{color:#555;} .dir-b .m-kick{color:#2FAE76;}
+  .dir-b .m-copy h3,.dir-b .m-card h4{font-family:'Poppins',sans-serif;font-weight:600;}
+  .dir-b .m-btn{background:#FF6B54;color:#fff;}
+  .dir-b .m-photo{background:linear-gradient(135deg,#FFE3DC,#FF6B54);color:#fff;}
+  .dir-b .m-card:nth-child(2) .m-photo{background:linear-gradient(135deg,#D6F3E5,#2FAE76);}
+  .dir-b .m-card:nth-child(3) .m-photo{background:linear-gradient(135deg,#FFF0C9,#F4C04E);}
+
+  .dir-c .mini{background:#FAF7F5;color:#2B2B2B;font-family:'Jost',sans-serif;}
+  .dir-c .m-brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:16pt;color:#5A3E4D;}
+  .dir-c .m-menu{color:#7a6a70;text-transform:uppercase;letter-spacing:1px;font-size:7pt;}
+  .dir-c .m-kick{color:#C9A24B;}
+  .dir-c .m-copy h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20pt;}
+  .dir-c .m-card h4{font-family:'Cormorant Garamond',serif;font-weight:600;}
+  .dir-c .m-btn{background:#5A3E4D;color:#FAF7F5;text-transform:uppercase;letter-spacing:.5px;font-size:7.5pt;}
+  .dir-c .m-photo{background:linear-gradient(135deg,#E7CFC9,#D8A7A0);color:#5A3E4D;}
+  .dir-c .m-card:nth-child(2) .m-photo{background:linear-gradient(135deg,#EADFC0,#C9A24B);}
+  .dir-c .m-card:nth-child(3) .m-photo{background:linear-gradient(135deg,#D9C7CF,#5A3E4D);color:#FAF7F5;}
+
+  /* ---------- NAMES ---------- */
+  .name-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .name-cat { font-size:9pt; letter-spacing:1.5px; text-transform:uppercase; color:var(--olive); font-weight:700; font-family:'Inter'; margin:14px 0 6px; }
+  .name { border:1px solid var(--line); border-radius:9px; padding:10px 13px; background:#fff; break-inside:avoid; }
+  .name .n { font-family:'Fraunces',serif; font-size:13pt; font-weight:600; }
+  .name .d { font-size:8.5pt; color:var(--muted); }
+  .pick-box { background:var(--cream); border:1px solid #E6CBAE; border-radius:10px; padding:13px 16px; margin-top:14px; }
+  .pick-box .n { font-family:'Fraunces',serif; font-size:15pt; font-weight:700; color:var(--accent); }
+
+  /* ---------- FEATURES ---------- */
+  .feat-group { margin-bottom:14px; break-inside:avoid; }
+  .feat-h { display:flex; align-items:center; gap:8px; margin-bottom:7px; }
+  .feat-h .pill { font-size:8pt; font-weight:700; font-family:'Inter'; padding:3px 9px; border-radius:999px; color:#fff; letter-spacing:.5px; }
+  .pill-mvp{background:#C65D3B;} .pill-grow{background:#6B7042;} .pill-later{background:#9A8A7C;}
+  .feat-h h4 { font-size:12.5pt; }
+  .feat { display:flex; gap:8px; padding:5px 0; border-bottom:1px dotted var(--line); align-items:baseline; }
+  .feat .box { font-size:12pt; color:var(--accent); }
+  .feat .f { font-weight:600; font-size:10pt; }
+  .feat .fd { color:var(--muted); font-size:9pt; }
+
+  /* ---------- SITEMAP ---------- */
+  .tree { font-family:'Inter'; font-size:10pt; }
+  .node { border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:5px 0; background:#fff; }
+  .node.root { background:var(--ink); color:#fff; font-weight:700; }
+  .node.admin { background:#2B2B2B; color:#fff; border-color:#2B2B2B; }
+  .children { margin-left:16px; border-left:2px solid var(--line); padding-left:14px; }
+  .node .t { font-weight:600; } .node .s { color:var(--muted); font-size:8.5pt; }
+  .node.root .s, .node.admin .s { color:#cbb; }
+
+  /* ---------- BENCH ---------- */
+  .bench { border:1px solid var(--line); border-radius:10px; padding:13px 16px; margin-bottom:11px; background:#fff; break-inside:avoid; }
+  .bench h4 { font-size:13pt; }
+  .bench .url { font-size:8.5pt; color:var(--accent); font-family:'Inter'; }
+  .bench ul { margin:7px 0 0 16px; font-size:9.5pt; }
+  .bench li { margin-bottom:3px; }
+
+  /* ---------- STEPS ---------- */
+  .step { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .step .num { flex:0 0 28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:700; font-family:'Inter'; font-size:11pt; }
+  .step .b { font-weight:700; font-family:'Inter'; }
+  .step .d { color:var(--muted); font-size:9.5pt; }
+  .callout { background:var(--cream); border-left:4px solid var(--accent); padding:12px 16px; border-radius:0 8px 8px 0; margin-top:16px; }
+  .pagefoot { position:fixed; bottom:6mm; left:0; right:0; text-align:center; font-size:7.5pt; color:#b3a89c; font-family:'Inter'; }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<div class="cover">
+  <span class="blob b1"></span><span class="blob b2"></span>
+  <div class="kit">Kit de diseño · Propuesta</div>
+  <div class="emoji-row">🍳 🥘 🍝 🥗 🍰</div>
+  <h1>Tu blog de <em>cocina</em>, hecho a tu gusto</h1>
+  <p class="sub">Ideas de estilo, nombre, funciones y estructura para que elijas cómo querés que sea tu espacio en internet.</p>
+  <div class="foot">
+    <div><b>Para</b>Julieta</div>
+    <div><b>Preparado por</b>Felipe</div>
+    <div><b>Fecha</b>Junio 2026</div>
+    <div><b>Etapa</b>Discovery / diseño</div>
+  </div>
+</div>
+
+<!-- ===================== INTRO ===================== -->
+<div class="section">
+  <div class="eyebrow">Cómo leer esto</div>
+  <h2 class="title">De qué se trata</h2>
+  <p class="lead">Estamos arrancando tu página. Antes de programar nada, queremos que <b>vos</b> decidas el rumbo. Este documento junta cuatro cosas para elegir, sin tecnicismos.</p>
+  <hr>
+  <div class="name-grid">
+    <div class="name"><div class="n">1 · Estilo visual</div><div class="d">Tres "personalidades" de diseño: colores, tipografías y onda general. Elegís una (o mezclamos).</div></div>
+    <div class="name"><div class="n">2 · Nombre</div><div class="d">Ideas de nombre para la marca de tu cocina, agrupadas por estilo.</div></div>
+    <div class="name"><div class="n">3 · Funciones</div><div class="d">Lista de cosas que la página puede hacer. Marcás las que querés sí o sí.</div></div>
+    <div class="name"><div class="n">4 · Estructura</div><div class="d">Cómo se organizan las secciones, y qué miramos de otras páginas de cocina.</div></div>
+  </div>
+  <div class="callout"><b>Tu tarea:</b> leé tranquila y andá anotando. ¿Qué estilo te representa? ¿Qué nombre te gusta? ¿Qué funciones no pueden faltar? Con eso definido, empieza la construcción.</div>
+</div>
+
+<!-- ===================== 1 · VISUAL ===================== -->
+<div class="section">
+  <div class="eyebrow">Parte 1</div>
+  <h2 class="title">Estilo visual</h2>
+  <p class="lead">Tres direcciones bien distintas. Las fotos son bloques de color de muestra — las reales son tuyas. Mirá los colores, las letras y la "sensación" de cada una.</p>
+
+  <div class="dir dir-a">
+    <div class="dir-tag"><span class="letter">A</span><span class="nm">Rústico Cálido</span><span class="vb">— casero, artesanal, con alma de cocina de la abuela</span></div>
+    <div class="mini">
+      <div class="m-nav"><span class="m-brand">La Cocina de Juli</span><span class="m-menu"><span>Recetas</span><span>Categorías</span><span>Del día a día</span><span>Sobre mí</span></span></div>
+      <div class="m-hero"><div class="m-photo">🥘</div><div class="m-copy"><span class="m-kick">Receta de la semana</span><h3>Guiso de lentejas como en casa</h3><span class="m-meta">⏱ 45 min · 🍽 4 porciones · Fácil</span><span class="m-btn">Ver receta</span></div></div>
+      <div class="m-grid"><div class="m-card"><div class="m-photo">🍝</div><h4>Ñoquis caseros</h4></div><div class="m-card"><div class="m-photo">🥗</div><h4>Ensalada de estación</h4></div><div class="m-card"><div class="m-photo">🍰</div><h4>Lemon pie</h4></div></div>
+      <div class="m-sw"><div class="sw" style="background:#FBF4E9"></div><div class="sw" style="background:#C65D3B"></div><div class="sw" style="background:#6B7042"></div><div class="sw" style="background:#E0A458"></div><div class="sw" style="background:#3A2E26"></div><div class="m-fonts"><b>Letras:</b> Fraunces + Nunito Sans · <b>Onda:</b> cálida, hogareña, tonos tierra.</div></div>
+    </div>
+  </div>
+
+  <div class="dir dir-b">
+    <div class="dir-tag"><span class="letter">B</span><span class="nm">Fresco Moderno</span><span class="vb">— luminoso, limpio, tipo revista de cocina actual</span></div>
+    <div class="mini">
+      <div class="m-nav"><span class="m-brand">juli<em>·</em>cocina</span><span class="m-menu"><span>Recetas</span><span>Categorías</span><span>Del día a día</span><span>Sobre mí</span></span></div>
+      <div class="m-hero"><div class="m-photo">🥘</div><div class="m-copy"><span class="m-kick">Receta destacada</span><h3>Bowl de verano fresco y rápido</h3><span class="m-meta">⏱ 20 min · 🍽 2 porciones · Fácil</span><span class="m-btn">Ver receta</span></div></div>
+      <div class="m-grid"><div class="m-card"><div class="m-photo">🍝</div><h4>Pasta al pesto</h4></div><div class="m-card"><div class="m-photo">🥗</div><h4>Buddha bowl</h4></div><div class="m-card"><div class="m-photo">🧁</div><h4>Muffins de banana</h4></div></div>
+      <div class="m-sw"><div class="sw" style="background:#fff"></div><div class="sw" style="background:#FF6B54"></div><div class="sw" style="background:#2FAE76"></div><div class="sw" style="background:#F4C04E"></div><div class="sw" style="background:#1A1A1A"></div><div class="m-fonts"><b>Letras:</b> Poppins + Inter · <b>Onda:</b> aire, blanco, acentos vivos.</div></div>
+    </div>
+  </div>
+
+  <div class="dir dir-c">
+    <div class="dir-tag"><span class="letter">C</span><span class="nm">Elegante Gourmet</span><span class="vb">— sofisticado, editorial, sensación premium</span></div>
+    <div class="mini">
+      <div class="m-nav"><span class="m-brand">Julieta</span><span class="m-menu"><span>Recetas</span><span>Categorías</span><span>Del día a día</span><span>Sobre mí</span></span></div>
+      <div class="m-hero"><div class="m-photo">🍷</div><div class="m-copy"><span class="m-kick">Selección del mes</span><h3>Risotto de hongos & vino blanco</h3><span class="m-meta">⏱ 50 min · 🍽 4 porciones · Intermedio</span><span class="m-btn">Ver receta</span></div></div>
+      <div class="m-grid"><div class="m-card"><div class="m-photo">🍝</div><h4>Tagliatelle al ragú</h4></div><div class="m-card"><div class="m-photo">🧀</div><h4>Tabla de quesos</h4></div><div class="m-card"><div class="m-photo">🍫</div><h4>Coulant</h4></div></div>
+      <div class="m-sw"><div class="sw" style="background:#FAF7F5"></div><div class="sw" style="background:#5A3E4D"></div><div class="sw" style="background:#D8A7A0"></div><div class="sw" style="background:#C9A24B"></div><div class="sw" style="background:#2B2B2B"></div><div class="m-fonts"><b>Letras:</b> Cormorant + Jost · <b>Onda:</b> refinada, sobria, dorada.</div></div>
+    </div>
+  </div>
+  <div class="callout"><b>¿Cuál te late?</b> No tenés que casarte con una. Se puede tomar el layout de una y los colores de otra. Decinos qué te atrae de cada una.</div>
+</div>
+
+<!-- ===================== 2 · NOMBRE ===================== -->
+<div class="section">
+  <div class="eyebrow">Parte 2</div>
+  <h2 class="title">Ideas de nombre</h2>
+  <p class="lead">El nombre es la marca de tu cocina. Tres familias según el tono. También define el dominio (la dirección .com) — habrá que chequear cuáles están libres.</p>
+
+  <div class="name-cat">Con tu nombre — cercano y personal</div>
+  <div class="name-grid">
+    <div class="name"><div class="n">La Cocina de Juli</div><div class="d">Clarísimo, cálido, fácil de recordar.</div></div>
+    <div class="name"><div class="n">Cocina con Juli</div><div class="d">Invita a sumarse, tono colaborativo.</div></div>
+    <div class="name"><div class="n">El Recetario de Juli</div><div class="d">Suena a libro de recetas de familia.</div></div>
+    <div class="name"><div class="n">Juli en la Cocina</div><div class="d">Simple, directo, con tu protagonismo.</div></div>
+  </div>
+
+  <div class="name-cat">Con sabor — evocativos</div>
+  <div class="name-grid">
+    <div class="name"><div class="n">Los Sabores de Juli</div><div class="d">Apela a lo sensorial, lindo para fotos.</div></div>
+    <div class="name"><div class="n">Cucharadas</div><div class="d">Marca corta y memorable, sin tu nombre.</div></div>
+    <div class="name"><div class="n">A Fuego Lento</div><div class="d">Evoca cocina con tiempo y mimo.</div></div>
+    <div class="name"><div class="n">El Delantal de Juli</div><div class="d">Imagen tierna y reconocible.</div></div>
+  </div>
+
+  <div class="name-cat">De marca — cortos y brandeables</div>
+  <div class="name-grid">
+    <div class="name"><div class="n">Pizca</div><div class="d">Una palabra, fácil de recordar, dominio probable.</div></div>
+    <div class="name"><div class="n">La Mesa de Juli</div><div class="d">Sugiere compartir, reunión, comida casera.</div></div>
+    <div class="name"><div class="n">Juli al Plato</div><div class="d">Juega con el dicho, simpático.</div></div>
+    <div class="name"><div class="n">Cocina Cotidiana</div><div class="d">Recetas + día a día en un solo concepto.</div></div>
+  </div>
+
+  <div class="pick-box">⭐ <b>Sugerencia para arrancar:</b> <span class="n">La Cocina de Juli</span> — claro, cálido, buen SEO ("cocina" + nombre), y deja crecer la marca. Pero la decisión es tuya.</div>
+</div>
+
+<!-- ===================== 3 · FUNCIONES ===================== -->
+<div class="section">
+  <div class="eyebrow">Parte 3</div>
+  <h2 class="title">Funciones — qué puede hacer</h2>
+  <p class="lead">Marcá lo que querés. Las dividimos en tres tandas: lo del primer lanzamiento, lo que suma después, y lo que dejamos para más adelante. No hace falta todo de una.</p>
+
+  <div class="feat-group">
+    <div class="feat-h"><span class="pill pill-mvp">PRIMER LANZAMIENTO</span><h4>La base imprescindible</h4></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Cargar recetas</span> <span class="fd">— título, foto, ingredientes, pasos, tiempo, porciones, dificultad, categoría.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Posts "del día a día"</span> <span class="fd">— entradas tipo blog con texto y fotos.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Categorías y etiquetas</span> <span class="fd">— entradas, principales, pastas, dulces, saludable…</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Buscador</span> <span class="fd">— encontrar recetas por nombre o ingrediente.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Galería de fotos</span> <span class="fd">— subir varias imágenes por receta/post.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Página "Sobre mí"</span> <span class="fd">— tu historia y tu cocina.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Panel privado /admin</span> <span class="fd">— entrás solo vos a cargar y editar todo, sin tocar código.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Diseño para celular</span> <span class="fd">— se ve perfecto en teléfono, tablet y compu.</span></span></div>
+  </div>
+
+  <div class="feat-group">
+    <div class="feat-h"><span class="pill pill-grow">CRECIMIENTO</span><h4>Para que te encuentren y vuelvan</h4></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">SEO fuerte + Google</span> <span class="fd">— aparecer con foto, tiempo y estrellas en los resultados de Google.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Compartir en redes</span> <span class="fd">— botones y vista linda al pegar el link en WhatsApp/Instagram.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Newsletter</span> <span class="fd">— que la gente se suscriba y reciba recetas por mail.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Botón imprimir receta</span> <span class="fd">— versión limpia para imprimir o guardar en PDF.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Estadísticas</span> <span class="fd">— ver qué recetas se visitan más.</span></span></div>
+  </div>
+
+  <div class="feat-group">
+    <div class="feat-h"><span class="pill pill-later">MÁS ADELANTE</span><h4>Si la página crece</h4></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Comentarios y valoraciones</span> <span class="fd">— que la gente comente y puntúe recetas.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Favoritos / guardar</span> <span class="fd">— usuarios guardan sus recetas preferidas.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Lista de compras</span> <span class="fd">— pasar ingredientes a una lista.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Calculadora de porciones</span> <span class="fd">— ajustar cantidades según comensales.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Videos</span> <span class="fd">— sumar clips de preparación.</span></span></div>
+    <div class="feat"><span class="box">☐</span><span><span class="f">Monetización</span> <span class="fd">— publicidad, recetas premium o ebook.</span></span></div>
+  </div>
+</div>
+
+<!-- ===================== 4 · ESTRUCTURA ===================== -->
+<div class="section">
+  <div class="eyebrow">Parte 4</div>
+  <h2 class="title">Estructura del sitio</h2>
+  <p class="lead">Así se organizarían las secciones. La parte pública la ve todo el mundo; el panel /admin solo vos.</p>
+
+  <div class="tree">
+    <div class="node root"><span class="t">🏠 Inicio</span> <span class="s">— receta destacada + últimas recetas + del día a día</span></div>
+    <div class="children">
+      <div class="node"><span class="t">🍽 Recetas</span> <span class="s">— listado con filtros por categoría</span>
+        <div class="children">
+          <div class="node"><span class="t">Receta individual</span> <span class="s">— foto, ingredientes, pasos, tiempo, porciones</span></div>
+        </div>
+      </div>
+      <div class="node"><span class="t">📂 Categorías</span> <span class="s">— entradas · principales · pastas · dulces · saludable · …</span></div>
+      <div class="node"><span class="t">📔 Del día a día</span> <span class="s">— blog personal, posts variados</span></div>
+      <div class="node"><span class="t">👩‍🍳 Sobre mí</span> <span class="s">— tu historia</span></div>
+      <div class="node"><span class="t">✉️ Contacto</span> <span class="s">— mail / redes</span></div>
+      <div class="node"><span class="t">🔍 Buscar</span> <span class="s">— por nombre o ingrediente</span></div>
+    </div>
+    <div class="node admin" style="margin-top:12px"><span class="t">🔒 /admin — Panel privado (solo Juli)</span></div>
+    <div class="children">
+      <div class="node"><span class="t">Tablero</span> <span class="s">— resumen y accesos rápidos</span></div>
+      <div class="node"><span class="t">Nueva receta / editar</span> <span class="s">— formulario simple con subida de fotos</span></div>
+      <div class="node"><span class="t">Nuevo post / editar</span> <span class="s">— para el día a día</span></div>
+      <div class="node"><span class="t">Biblioteca de imágenes</span> <span class="s">— todas tus fotos en un lugar</span></div>
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:22px">Referencias que miramos</div>
+  <h2 class="title" style="font-size:16pt">Benchmark</h2>
+  <div class="bench" style="margin-top:10px">
+    <h4>Paulina Cocina</h4><span class="url">paulinacocina.net</span>
+    <ul>
+      <li><b>Qué tomamos:</b> categorías clarísimas, fotos grandes, buscador visible, recetas que aparecen lindo en Google.</li>
+      <li><b>Tono:</b> cercano y divertido — la receta acompañada de una historia.</li>
+    </ul>
+  </div>
+  <div class="bench">
+    <h4>Smitten Kitchen / Half Baked Harvest</h4><span class="url">referentes internacionales de diseño</span>
+    <ul>
+      <li><b>Qué tomamos:</b> la foto como protagonista, lectura limpia, mucho aire — ideal si va la dirección B o C.</li>
+    </ul>
+  </div>
+  <div class="bench">
+    <h4>Cookpad</h4><span class="url">cookpad.com</span>
+    <ul>
+      <li><b>Qué tomamos:</b> ficha de receta súper ordenada (ingredientes / pasos) y buscador por ingrediente.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== PRÓXIMOS PASOS ===================== -->
+<div class="section">
+  <div class="eyebrow">Para cerrar</div>
+  <h2 class="title">Próximos pasos</h2>
+  <p class="lead">Cuando elijas, esto es lo que sigue de nuestro lado.</p>
+  <div class="step"><span class="num">1</span><div><div class="b">Elegís</div><div class="d">Estilo (A / B / C o mezcla), nombre y funciones del primer lanzamiento.</div></div></div>
+  <div class="step"><span class="num">2</span><div><div class="b">Definición técnica</div><div class="d">Cerramos cómo se construye y se guarda todo (web, base de datos, fotos, dominio).</div></div></div>
+  <div class="step"><span class="num">3</span><div><div class="b">Identidad y diseño final</div><div class="d">Logo, paleta definitiva y pantallas reales con tu contenido.</div></div></div>
+  <div class="step"><span class="num">4</span><div><div class="b">Construcción</div><div class="d">Armamos la web, el panel /admin y la base de recetas.</div></div></div>
+  <div class="step"><span class="num">5</span><div><div class="b">Carga y prueba</div><div class="d">Subís tus primeras recetas; ajustamos detalles.</div></div></div>
+  <div class="step"><span class="num">6</span><div><div class="b">¡Online!</div><div class="d">Publicamos con tu dominio y te enseñamos a usar el panel.</div></div></div>
+  <div class="callout"><b>Mandame:</b> 1) la dirección visual que más te gustó · 2) tu nombre elegido (o tu favorito) · 3) las funciones que marcaste. Con eso arrancamos. 🍳</div>
+</div>
+
+</body>
+</html>

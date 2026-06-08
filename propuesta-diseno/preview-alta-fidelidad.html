@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julieta — Preview alta fidelidad (Rústico vs Elegante)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,500&family=Nunito+Sans:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maxw: 1180px;
+  --ctrl-h: 60px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{scroll-behavior:smooth}
+body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none}
+
+/* ============================================================
+   CONTROL BAR  (neutral — not part of the site)
+   ============================================================ */
+.controls{
+  position:fixed;top:0;left:0;right:0;height:var(--ctrl-h);z-index:1000;
+  display:flex;align-items:center;gap:22px;padding:0 22px;
+  background:#16130f;color:#f3efe9;
+  font-family:'Jost',system-ui,sans-serif;font-size:13px;
+  box-shadow:0 6px 22px rgba(0,0,0,.28);
+}
+.controls .ttl{font-weight:500;letter-spacing:.5px;white-space:nowrap}
+.controls .ttl b{color:#fff}
+.controls .ttl span{color:#8d847a;display:block;font-size:11px;letter-spacing:.3px}
+.seg{display:flex;align-items:center;gap:8px}
+.seg > label{color:#8d847a;font-size:11px;text-transform:uppercase;letter-spacing:1.5px}
+.seg .pills{display:flex;background:#2a251f;border-radius:999px;padding:3px}
+.seg .pills button{
+  padding:7px 16px;border-radius:999px;color:#cfc7bd;font-size:13px;
+  letter-spacing:.3px;transition:.18s;white-space:nowrap;
+}
+.seg .pills button.on{background:#f3efe9;color:#16130f;font-weight:600}
+.controls .hint{margin-left:auto;color:#7d756b;font-size:11.5px;max-width:320px;line-height:1.35;text-align:right}
+@media(max-width:860px){
+  .controls{flex-wrap:wrap;height:auto;padding:10px 14px;gap:12px}
+  .controls .hint{display:none}
+  :root{--ctrl-h:96px}
+}
+
+/* ============================================================
+   SHARED THEME TOKENS (overridden per direction)
+   ============================================================ */
+.stage{margin-top:var(--ctrl-h);min-height:100vh}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px}
+.page{display:none}
+body[data-page="home"] #page-home{display:block;animation:fade .5s ease both}
+body[data-page="recipe"] #page-recipe{display:block;animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.photo{position:relative;overflow:hidden;background:var(--ph-grad)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tag{display:inline-block}
+
+/* ---------- shared layout skeleton ---------- */
+.site-nav{position:sticky;top:var(--ctrl-h);z-index:50;backdrop-filter:saturate(1.1) blur(6px)}
+.nav-inner{display:flex;align-items:center;gap:30px;padding:20px 40px;max-width:var(--maxw);margin:0 auto}
+.brand{font-family:var(--f-head);line-height:1}
+.nav-menu{display:flex;gap:26px;align-items:center;font-family:var(--f-body)}
+.nav-menu .has-sub{position:relative}
+.nav-menu .has-sub > span::after{content:"⌄";margin-left:5px;opacity:.6}
+.subbar{margin-left:auto;display:flex;gap:18px;align-items:center}
+.search{display:flex;align-items:center;gap:7px}
+
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center;padding:54px 0 30px}
+.hero .photo{aspect-ratio:4/3;border-radius:var(--r-img)}
+.hero-copy{display:flex;flex-direction:column;gap:18px}
+.kicker{font-family:var(--f-body)}
+.hero-copy h1{font-family:var(--f-head)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--f-body);font-size:13.5px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+
+.btn{font-family:var(--f-body);display:inline-flex;align-items:center;gap:9px;align-self:flex-start;transition:.2s}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+
+.sec{padding:40px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.sec-head h2{font-family:var(--f-head)}
+.sec-head .more{font-family:var(--f-body);font-size:13px}
+
+/* category chips */
+.cats{display:flex;flex-wrap:wrap;gap:12px;padding:6px 0 4px}
+.chip{font-family:var(--f-body);display:inline-flex;align-items:center;gap:9px;transition:.2s}
+
+/* recipe cards grid */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.rc{display:block;transition:transform .25s}
+.rc .photo{aspect-ratio:4/3;border-radius:var(--r-img)}
+.rc:hover .photo img{transform:scale(1.06)}
+.rc .rc-cat{font-family:var(--f-body)}
+.rc h3{font-family:var(--f-head)}
+.rc .rc-meta{font-family:var(--f-body);font-size:12.5px}
+
+/* diary */
+.diary{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.dpost{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.dpost .photo{aspect-ratio:1/1;border-radius:var(--r-img)}
+.dpost small{font-family:var(--f-body)}
+.dpost h3{font-family:var(--f-head)}
+.dpost p{font-family:var(--f-body);font-size:13.5px}
+.dpost:hover .photo img{transform:scale(1.06)}
+
+/* about */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;align-items:center}
+.about .photo{aspect-ratio:1/1;border-radius:var(--r-img)}
+.about h2{font-family:var(--f-head)}
+.about p{font-family:var(--f-body)}
+.about .sig{font-family:var(--f-head)}
+
+/* newsletter */
+.news{text-align:center;padding:54px 0}
+.news h2{font-family:var(--f-head)}
+.news p{font-family:var(--f-body);max-width:480px;margin:10px auto 0}
+.news form{display:flex;gap:10px;max-width:430px;margin:26px auto 0}
+.news input{flex:1;font-family:var(--f-body);padding:13px 16px;border:none;outline:none}
+
+/* footer */
+.foot{font-family:var(--f-body)}
+.foot-inner{max-width:var(--maxw);margin:0 auto;padding:54px 40px 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot .fbrand{font-family:var(--f-head)}
+.foot .col h4{font-family:var(--f-body);text-transform:uppercase;letter-spacing:1.5px;font-size:11px;margin-bottom:14px;opacity:.7}
+.foot .col a{display:block;padding:4px 0;font-size:14px;opacity:.85}
+.foot .social{display:flex;gap:12px;margin-top:14px}
+.foot .social span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.foot-bar{text-align:center;font-size:12px;padding:18px;opacity:.6}
+
+/* ============================================================
+   RECIPE PAGE
+   ============================================================ */
+.crumbs{font-family:var(--f-body);font-size:12.5px;padding:26px 0 0}
+.crumbs span{opacity:.5}
+.rhead{padding:18px 0 6px;max-width:760px}
+.rhead .rk{font-family:var(--f-body)}
+.rhead h1{font-family:var(--f-head)}
+.rhead .byline{font-family:var(--f-body);font-size:13.5px;margin-top:10px}
+.rmeta{display:flex;flex-wrap:wrap;gap:0;margin:26px 0 6px;font-family:var(--f-body)}
+.rmeta .m{padding:6px 22px 6px 0;margin-right:22px}
+.rmeta .m b{display:block;font-size:15px}
+.rmeta .m small{font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:.6}
+.rhero{aspect-ratio:16/8;border-radius:var(--r-img);margin:24px 0 30px}
+.rintro{font-family:var(--f-body);max-width:760px;font-size:17px}
+.ractions{display:flex;gap:12px;margin:26px 0 10px}
+.ractions button{font-family:var(--f-body);display:inline-flex;gap:8px;align-items:center;font-size:13px;transition:.2s}
+.rbody{display:grid;grid-template-columns:.78fr 1.22fr;gap:50px;padding:26px 0 10px;align-items:start}
+.ingr{position:sticky;top:calc(var(--ctrl-h) + 90px)}
+.ingr h2,.steps h2{font-family:var(--f-head)}
+.ingr .serv{font-family:var(--f-body);font-size:12px;margin:8px 0 16px;opacity:.7}
+.ingr ul{list-style:none;font-family:var(--f-body)}
+.ingr li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;font-size:14.5px}
+.ingr li::before{content:"";width:16px;height:16px;margin-top:3px;flex:0 0 16px;border-radius:4px;border:1.5px solid var(--accent)}
+.steps ol{list-style:none;counter-reset:st;font-family:var(--f-body)}
+.steps li{counter-increment:st;display:grid;grid-template-columns:auto 1fr;gap:20px;padding:0 0 26px}
+.steps li .num{font-family:var(--f-head);line-height:1}
+.steps li .num::before{content:counter(st)}
+.steps li p{font-size:15px}
+.steps li .sphoto{grid-column:2;margin-top:14px;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden}
+.tipbox{margin:14px 0 30px;padding:22px 26px;border-radius:var(--r-img);font-family:var(--f-body)}
+.tipbox b{font-family:var(--f-head);display:block;margin-bottom:6px}
+
+/* ============================================================
+   DIRECTION A — RÚSTICO CÁLIDO
+   ============================================================ */
+body[data-dir="rustico"]{
+  --f-head:'Fraunces',Georgia,serif;
+  --f-body:'Nunito Sans',system-ui,sans-serif;
+  --bg:#FBF4E9; --surface:#FFFCF5; --ink:#3A2E26; --muted:#8C7B6B;
+  --accent:#C65D3B; --accent2:#6B7042; --gold:#E0A458;
+  --line:#E7DBC8; --r-img:14px;
+  --ph-grad:linear-gradient(135deg,#E8C9A0,#C65D3B);
+  background:var(--bg);color:var(--ink);
+}
+body[data-dir="rustico"] .stage{
+  background:
+    radial-gradient(1200px 520px at 78% -8%,rgba(224,164,88,.16),transparent 60%),
+    radial-gradient(900px 480px at -6% 18%,rgba(107,112,66,.10),transparent 55%),
+    var(--bg);
+}
+body[data-dir="rustico"] .site-nav{background:rgba(251,244,233,.82);border-bottom:1px solid var(--line)}
+body[data-dir="rustico"] .brand{font-weight:900;font-size:27px;color:var(--accent);letter-spacing:-.4px}
+body[data-dir="rustico"] .brand i{font-style:italic;font-weight:400}
+body[data-dir="rustico"] .nav-menu{color:var(--ink);font-size:14.5px;font-weight:600}
+body[data-dir="rustico"] .nav-menu span,body[data-dir="rustico"] .nav-menu a{position:relative}
+body[data-dir="rustico"] .nav-menu a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--accent);transition:.25s;border-radius:2px}
+body[data-dir="rustico"] .nav-menu a:hover::after{width:100%}
+body[data-dir="rustico"] .subbar{color:var(--muted);font-size:13px}
+body[data-dir="rustico"] .search{border:1px solid var(--line);padding:7px 13px;border-radius:999px;background:var(--surface)}
+
+body[data-dir="rustico"] .kicker{color:var(--accent2);text-transform:uppercase;letter-spacing:2.5px;font-size:12px;font-weight:800}
+body[data-dir="rustico"] .hero-copy h1{font-size:50px;line-height:1.04;font-weight:600;letter-spacing:-.5px}
+body[data-dir="rustico"] .hero-copy h1 em{font-style:italic;color:var(--accent)}
+body[data-dir="rustico"] .hero-meta{color:var(--muted)}
+body[data-dir="rustico"] .hero-meta span b{color:var(--ink)}
+body[data-dir="rustico"] .btn{background:var(--accent);color:#fff;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 12px 26px rgba(198,93,59,.28)}
+body[data-dir="rustico"] .btn:hover{background:#b14e2f}
+body[data-dir="rustico"] .hero .photo{box-shadow:0 26px 60px rgba(58,46,38,.18);transform:rotate(-1.2deg)}
+body[data-dir="rustico"] .hero .photo::after{content:"de la semana";position:absolute;top:16px;left:16px;background:var(--gold);color:#3A2E26;font-family:var(--f-body);font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+
+body[data-dir="rustico"] .sec-head h2{font-size:30px;font-weight:600;display:flex;align-items:center;gap:14px}
+body[data-dir="rustico"] .sec-head h2::before{content:"✶";color:var(--accent);font-size:18px}
+body[data-dir="rustico"] .sec-head .more{color:var(--accent);font-weight:700}
+body[data-dir="rustico"] .chip{background:var(--surface);border:1px solid var(--line);padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px}
+body[data-dir="rustico"] .chip:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+body[data-dir="rustico"] .rc h3{font-size:21px;font-weight:600;margin-top:14px;line-height:1.15}
+body[data-dir="rustico"] .rc .rc-cat{color:var(--accent2);text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;margin-top:14px}
+body[data-dir="rustico"] .rc .rc-meta{color:var(--muted);margin-top:7px}
+body[data-dir="rustico"] .rc:hover{transform:translateY(-4px)}
+
+body[data-dir="rustico"] .diary{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px}
+body[data-dir="rustico"] .dpost small{color:var(--accent2);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}
+body[data-dir="rustico"] .dpost h3{font-size:19px;font-weight:600;margin:6px 0 6px}
+body[data-dir="rustico"] .dpost p{color:var(--muted)}
+
+body[data-dir="rustico"] .about{background:linear-gradient(135deg,#6B7042,#55592f);color:#FBF4E9;border-radius:24px;padding:46px;margin:10px 0}
+body[data-dir="rustico"] .about .photo{box-shadow:0 18px 40px rgba(0,0,0,.25)}
+body[data-dir="rustico"] .about .kicker{color:var(--gold)}
+body[data-dir="rustico"] .about h2{font-size:34px;font-weight:600;margin:10px 0 14px}
+body[data-dir="rustico"] .about p{opacity:.92;font-size:15.5px}
+body[data-dir="rustico"] .about .sig{font-style:italic;font-size:26px;margin-top:18px;color:var(--gold)}
+
+body[data-dir="rustico"] .news{background:var(--surface);border:1px dashed var(--accent);border-radius:24px;margin:20px 0}
+body[data-dir="rustico"] .news h2{font-size:30px;font-weight:600}
+body[data-dir="rustico"] .news p{color:var(--muted)}
+body[data-dir="rustico"] .news input{border:1px solid var(--line);border-radius:999px;background:#fff}
+body[data-dir="rustico"] .news button{background:var(--accent);color:#fff;padding:13px 26px;border-radius:999px;font-weight:700}
+
+body[data-dir="rustico"] .foot{background:#3A2E26;color:#EBDDCB;margin-top:40px}
+body[data-dir="rustico"] .foot .fbrand{font-size:25px;font-weight:900;color:#fff}
+body[data-dir="rustico"] .foot .social span{background:#52423a}
+body[data-dir="rustico"] .foot-bar{border-top:1px solid #52423a}
+
+/* recipe — rustico */
+body[data-dir="rustico"] .crumbs{color:var(--muted)}
+body[data-dir="rustico"] .rhead .rk{color:var(--accent2);text-transform:uppercase;letter-spacing:2.5px;font-size:12px;font-weight:800}
+body[data-dir="rustico"] .rhead h1{font-size:46px;font-weight:600;line-height:1.05;margin-top:10px}
+body[data-dir="rustico"] .rhead .byline{color:var(--muted)}
+body[data-dir="rustico"] .rmeta{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+body[data-dir="rustico"] .rmeta .m{border-right:1px solid var(--line)}
+body[data-dir="rustico"] .rmeta .m:last-child{border:none}
+body[data-dir="rustico"] .rmeta .m b{color:var(--accent)}
+body[data-dir="rustico"] .rhero{box-shadow:0 26px 60px rgba(58,46,38,.18)}
+body[data-dir="rustico"] .ractions button{border:1px solid var(--line);background:var(--surface);padding:10px 16px;border-radius:999px;font-weight:700}
+body[data-dir="rustico"] .ractions button:hover{border-color:var(--accent);color:var(--accent)}
+body[data-dir="rustico"] .ingr{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+body[data-dir="rustico"] .ingr h2{font-size:24px;font-weight:600}
+body[data-dir="rustico"] .steps h2{font-size:24px;font-weight:600;margin-bottom:8px}
+body[data-dir="rustico"] .steps li .num{font-size:40px;font-weight:900;color:var(--gold)}
+body[data-dir="rustico"] .tipbox{background:rgba(107,112,66,.10);border-left:4px solid var(--accent2)}
+body[data-dir="rustico"] .tipbox b{color:var(--accent2);font-size:18px}
+
+/* ============================================================
+   DIRECTION C — ELEGANTE GOURMET
+   ============================================================ */
+body[data-dir="elegante"]{
+  --f-head:'Cormorant Garamond',Georgia,serif;
+  --f-body:'Jost',system-ui,sans-serif;
+  --bg:#FAF7F5; --surface:#FFFFFF; --ink:#2B2B2B; --muted:#9C8E92;
+  --accent:#5A3E4D; --accent2:#C9A24B; --blush:#D8A7A0;
+  --line:#E9E1E2; --r-img:3px;
+  --ph-grad:linear-gradient(135deg,#E7CFC9,#5A3E4D);
+  background:var(--bg);color:var(--ink);
+}
+body[data-dir="elegante"] .stage{background:var(--bg)}
+body[data-dir="elegante"] .site-nav{background:rgba(250,247,245,.86);border-bottom:1px solid var(--line)}
+body[data-dir="elegante"] .nav-inner{padding-top:26px;padding-bottom:26px}
+body[data-dir="elegante"] .brand{font-weight:600;font-size:30px;letter-spacing:.5px;color:var(--accent)}
+body[data-dir="elegante"] .brand i{font-style:normal;color:var(--accent2)}
+body[data-dir="elegante"] .nav-menu{color:#6f6469;font-size:11.5px;text-transform:uppercase;letter-spacing:2px}
+body[data-dir="elegante"] .nav-menu a::after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:1px;background:var(--accent2);transition:.3s}
+body[data-dir="elegante"] .nav-menu a:hover::after{width:100%}
+body[data-dir="elegante"] .subbar{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:2px}
+
+body[data-dir="elegante"] .kicker{color:var(--accent2);text-transform:uppercase;letter-spacing:4px;font-size:11px}
+body[data-dir="elegante"] .hero{padding-top:64px}
+body[data-dir="elegante"] .hero-copy h1{font-size:62px;line-height:1.02;font-weight:500;letter-spacing:.3px}
+body[data-dir="elegante"] .hero-copy h1 em{font-style:italic;color:var(--accent)}
+body[data-dir="elegante"] .hero-meta{color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-size:11px}
+body[data-dir="elegante"] .hero-meta span b{color:var(--ink)}
+body[data-dir="elegante"] .btn{background:var(--accent);color:#FAF7F5;padding:15px 30px;border-radius:0;font-size:11px;text-transform:uppercase;letter-spacing:3px}
+body[data-dir="elegante"] .btn:hover{background:#46303c}
+body[data-dir="elegante"] .hero .photo{border-radius:0}
+body[data-dir="elegante"] .hero .photo::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.5);pointer-events:none}
+
+body[data-dir="elegante"] .sec-head{border-bottom:1px solid var(--line);padding-bottom:16px}
+body[data-dir="elegante"] .sec-head h2{font-size:38px;font-weight:500;letter-spacing:.3px}
+body[data-dir="elegante"] .sec-head .more{color:var(--accent2);text-transform:uppercase;letter-spacing:2px;font-size:11px}
+body[data-dir="elegante"] .chip{background:transparent;border:1px solid var(--line);padding:11px 20px;border-radius:0;font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#6f6469}
+body[data-dir="elegante"] .chip:hover{border-color:var(--accent);color:var(--accent)}
+body[data-dir="elegante"] .rc .photo{border-radius:0}
+body[data-dir="elegante"] .rc h3{font-size:25px;font-weight:500;margin-top:12px;line-height:1.12}
+body[data-dir="elegante"] .rc .rc-cat{color:var(--accent2);text-transform:uppercase;letter-spacing:2.5px;font-size:10.5px;margin-top:16px}
+body[data-dir="elegante"] .rc .rc-meta{color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+
+body[data-dir="elegante"] .diary{gap:46px}
+body[data-dir="elegante"] .dpost .photo{border-radius:0}
+body[data-dir="elegante"] .dpost small{color:var(--accent2);text-transform:uppercase;letter-spacing:2px;font-size:10.5px}
+body[data-dir="elegante"] .dpost h3{font-size:23px;font-weight:500;margin:8px 0 6px}
+body[data-dir="elegante"] .dpost p{color:var(--muted);font-size:13px}
+
+body[data-dir="elegante"] .about{padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+body[data-dir="elegante"] .about .photo{border-radius:0}
+body[data-dir="elegante"] .about .photo::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.45)}
+body[data-dir="elegante"] .about .kicker{color:var(--accent2)}
+body[data-dir="elegante"] .about h2{font-size:44px;font-weight:500;margin:12px 0 16px}
+body[data-dir="elegante"] .about p{color:#5e5458;font-size:16px}
+body[data-dir="elegante"] .about .sig{font-style:italic;font-size:34px;margin-top:18px;color:var(--accent)}
+
+body[data-dir="elegante"] .news{border-top:1px solid var(--line)}
+body[data-dir="elegante"] .news h2{font-size:40px;font-weight:500}
+body[data-dir="elegante"] .news p{color:var(--muted)}
+body[data-dir="elegante"] .news input{border:1px solid var(--line);border-radius:0;background:#fff}
+body[data-dir="elegante"] .news button{background:var(--accent);color:#fff;padding:13px 26px;border-radius:0;text-transform:uppercase;letter-spacing:2px;font-size:11px}
+
+body[data-dir="elegante"] .foot{background:#2B2B2B;color:#cfc4c8;margin-top:60px}
+body[data-dir="elegante"] .foot .fbrand{font-size:30px;font-weight:500;color:#fff}
+body[data-dir="elegante"] .foot .col a:hover{color:var(--accent2)}
+body[data-dir="elegante"] .foot .social span{background:#3d3539}
+body[data-dir="elegante"] .foot-bar{border-top:1px solid #3d3539}
+
+/* recipe — elegante */
+body[data-dir="elegante"] .crumbs{color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}
+body[data-dir="elegante"] .rhead{margin:0 auto;text-align:center;max-width:820px}
+body[data-dir="elegante"] .rhead .rk{color:var(--accent2);text-transform:uppercase;letter-spacing:4px;font-size:11px}
+body[data-dir="elegante"] .rhead h1{font-size:58px;font-weight:500;line-height:1.04;margin-top:12px}
+body[data-dir="elegante"] .rhead .byline{color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-size:11px}
+body[data-dir="elegante"] .rmeta{justify-content:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+body[data-dir="elegante"] .rmeta .m{border-right:1px solid var(--line);text-align:center;padding:0 26px;margin:0}
+body[data-dir="elegante"] .rmeta .m:last-child{border:none}
+body[data-dir="elegante"] .rmeta .m b{color:var(--accent);font-family:var(--f-head);font-size:22px;font-weight:600}
+body[data-dir="elegante"] .rhero{border-radius:0}
+body[data-dir="elegante"] .rintro{margin:0 auto;text-align:center;font-size:19px;font-style:italic;color:#5e5458}
+body[data-dir="elegante"] .ractions{justify-content:center}
+body[data-dir="elegante"] .ractions button{border:1px solid var(--line);padding:11px 20px;border-radius:0;text-transform:uppercase;letter-spacing:2px;font-size:10.5px}
+body[data-dir="elegante"] .ractions button:hover{border-color:var(--accent);color:var(--accent)}
+body[data-dir="elegante"] .ingr{border:1px solid var(--line);padding:30px}
+body[data-dir="elegante"] .ingr h2{font-size:30px;font-weight:500}
+body[data-dir="elegante"] .ingr li::before{border-radius:0;border-color:var(--accent2)}
+body[data-dir="elegante"] .steps h2{font-size:30px;font-weight:500;margin-bottom:10px}
+body[data-dir="elegante"] .steps li .num{font-size:46px;font-weight:500;color:var(--blush)}
+body[data-dir="elegante"] .steps li .sphoto{border-radius:0}
+body[data-dir="elegante"] .tipbox{background:#fff;border:1px solid var(--accent2)}
+body[data-dir="elegante"] .tipbox b{color:var(--accent);font-size:22px;font-weight:600}
+
+/* stagger reveal */
+.reveal{animation:rise .6s ease both}
+body[data-page="home"] #page-home .reveal:nth-child(1){animation-delay:.05s}
+.r1{animation:rise .6s ease both;animation-delay:.05s}
+.r2{animation:rise .6s ease both;animation-delay:.13s}
+.r3{animation:rise .6s ease both;animation-delay:.21s}
+
+/* ============================================================
+   MOBILE VIEW — forced phone frame (control toggle)
+   ============================================================ */
+.burger{display:none;font-size:21px;line-height:1;cursor:pointer}
+body[data-view="mobile"]{background:#0e0c0a}
+body[data-view="mobile"] .stage{
+  width:412px;max-width:412px;margin:calc(var(--ctrl-h) + 26px) auto 46px;
+  min-height:auto;border-radius:46px;overflow:hidden;background:var(--bg);
+  box-shadow:0 0 0 11px #14110e,0 0 0 13px #2f2a26,0 36px 90px rgba(0,0,0,.55);
+}
+body[data-view="mobile"] .site-nav{position:sticky;top:0}
+body[data-view="mobile"] .nav-inner{padding:16px 20px;gap:0;justify-content:space-between;flex-wrap:nowrap}
+body[data-view="mobile"] .nav-menu{display:none}
+body[data-view="mobile"] .subbar{margin-left:auto}
+body[data-view="mobile"] .search{display:none}
+body[data-view="mobile"] .burger{display:inline}
+body[data-view="mobile"] .wrap{padding:0 20px}
+body[data-view="mobile"] .hero,
+body[data-view="mobile"] .about,
+body[data-view="mobile"] .rbody,
+body[data-view="mobile"] .diary,
+body[data-view="mobile"] .grid3{grid-template-columns:1fr!important;gap:24px}
+body[data-view="mobile"] .hero{padding:30px 0 14px;gap:22px}
+body[data-view="mobile"] .hero .photo{transform:none!important;aspect-ratio:4/3}
+body[data-view="mobile"][data-dir="rustico"] .hero-copy h1{font-size:36px}
+body[data-view="mobile"][data-dir="elegante"] .hero-copy h1{font-size:42px}
+body[data-view="mobile"] .sec{padding:26px 0}
+body[data-view="mobile"] .sec-head h2{font-size:26px}
+body[data-view="mobile"] .about{padding:32px 24px}
+body[data-view="mobile"] .about h2{font-size:32px}
+body[data-view="mobile"] .ingr{position:static}
+body[data-view="mobile"][data-dir="rustico"] .rhead h1{font-size:34px}
+body[data-view="mobile"][data-dir="elegante"] .rhead h1{font-size:40px}
+body[data-view="mobile"] .rhero{aspect-ratio:4/3}
+body[data-view="mobile"] .rmeta .m{padding:6px 12px 6px 0;margin-right:12px}
+body[data-view="mobile"] .steps li{gap:14px}
+body[data-view="mobile"] .dpost{grid-template-columns:92px 1fr;gap:14px}
+body[data-view="mobile"] .news form{flex-direction:column}
+body[data-view="mobile"] .foot-inner{grid-template-columns:1fr;gap:24px;padding:36px 26px}
+
+/* ===== BARE mode — clean capture for PDF (hides control bar) ===== */
+body.bare .controls{display:none}
+body.bare .stage{margin-top:0}
+body.bare[data-view="mobile"]{background:#efe9e2}
+body.bare[data-view="mobile"] .stage{margin:34px auto;box-shadow:0 0 0 11px #14110e,0 0 0 13px #2f2a26,0 26px 60px rgba(0,0,0,.22)}
+
+/* ============================================================
+   PRINT  (legacy path — kept, unused by image PDF)
+   ============================================================ */
+@media print{
+  .controls{display:none!important}
+  body{background:#fff!important}
+  .stage{margin:0 auto!important;min-height:auto!important}
+  .site-nav{position:static!important}
+  .ingr{position:static!important}
+  body[data-view="mobile"] .stage{box-shadow:0 0 0 8px #14110e,0 0 0 10px #2f2a26!important;margin:8px auto 14px!important}
+  .rc,.dpost,.tipbox,.about,.hero,.steps li{break-inside:avoid}
+}
+@page{margin:10mm}
+
+/* ---------- responsive (real narrow viewport) ---------- */
+@media(max-width:880px){
+  .wrap{padding:0 22px}
+  .nav-inner{padding:16px 22px;gap:18px;flex-wrap:wrap}
+  .nav-menu{display:none}
+  .hero,.about,.rbody,.diary,.grid3{grid-template-columns:1fr!important}
+  .hero .photo{transform:none!important}
+  .ingr{position:static}
+  body[data-dir="rustico"] .hero-copy h1,body[data-dir="elegante"] .hero-copy h1{font-size:38px}
+  .foot-inner{grid-template-columns:1fr 1fr}
+  .dpost{grid-template-columns:110px 1fr}
+}
+</style>
+</head>
+<body data-dir="rustico" data-page="home">
+
+<!-- ========== CONTROL BAR ========== -->
+<div class="controls">
+  <div class="ttl"><b>Julieta</b> — preview alta fidelidad <span>mismo contenido y fotos · cambia solo el estilo</span></div>
+  <div class="seg">
+    <label>Estilo</label>
+    <div class="pills" id="dir">
+      <button data-v="rustico" class="on">Rústico cálido</button>
+      <button data-v="elegante">Elegante gourmet</button>
+    </div>
+  </div>
+  <div class="seg">
+    <label>Página</label>
+    <div class="pills" id="page">
+      <button data-v="home" class="on">Home</button>
+      <button data-v="recipe">Página de receta</button>
+    </div>
+  </div>
+  <div class="seg">
+    <label>Pantalla</label>
+    <div class="pills" id="view">
+      <button data-v="desktop" class="on">Escritorio</button>
+      <button data-v="mobile">Celular</button>
+    </div>
+  </div>
+  <div class="hint">Tocá los botones para comparar. Las dos versiones usan las mismas fotos a propósito, así juzgás el estilo y no el plato.</div>
+</div>
+
+<div class="stage">
+
+  <!-- ========== NAV (shared) ========== -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#" onclick="go('home');return false">Juli<i>eta</i></a>
+      <nav class="nav-menu">
+        <a href="#" onclick="go('home');return false">Inicio</a>
+        <a href="#" onclick="go('recipe');return false">Recetas</a>
+        <span class="has-sub"><a href="#" onclick="return false">Categorías</a></span>
+        <a href="#" onclick="return false">Del día a día</a>
+        <a href="#" onclick="return false">Sobre mí</a>
+      </nav>
+      <div class="subbar">
+        <span class="search">⌕ Buscar</span>
+        <span class="burger">☰</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HOME
+       ============================================================ -->
+  <section id="page-home" class="page">
+    <div class="wrap">
+
+      <!-- 1 · HERO -->
+      <section class="hero">
+        <div class="photo r1"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=72&w=1100" alt="Pasta casera al pomodoro" loading="eager"></div>
+        <div class="hero-copy">
+          <span class="kicker r1">Receta de la semana</span>
+          <h1 class="r1">Pasta casera <em>al pomodoro</em></h1>
+          <div class="hero-meta r2">
+            <span>⏱ <b>45 min</b></span><span>🍽 <b>4 porciones</b></span><span>📊 <b>Fácil</b></span>
+          </div>
+          <a class="btn r2" href="#" onclick="go('recipe');return false">Ver la receta <span class="arr">→</span></a>
+        </div>
+      </section>
+
+      <!-- 2 · CATEGORÍAS -->
+      <section class="sec" style="padding-top:18px">
+        <div class="cats">
+          <a class="chip">🍅 Entradas</a>
+          <a class="chip">🍝 Pastas</a>
+          <a class="chip">🥩 Carnes</a>
+          <a class="chip">🥗 Vegetariano</a>
+          <a class="chip">🍰 Dulces</a>
+          <a class="chip">🥖 Panadería</a>
+        </div>
+      </section>
+
+      <!-- 3 · ÚLTIMAS RECETAS -->
+      <section class="sec">
+        <div class="sec-head">
+          <h2>Últimas recetas</h2>
+          <a class="more" href="#">Ver todas →</a>
+        </div>
+        <div class="grid3">
+          <a class="rc r1">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=72&w=620" alt="Torta de frutillas" loading="eager"></div>
+            <div class="rc-cat">Dulces</div>
+            <h3>Torta de frutillas y crema</h3>
+            <div class="rc-meta">⏱ 90 min · Intermedio</div>
+          </a>
+          <a class="rc r2">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=72&w=620" alt="Bowl de garbanzos" loading="eager"></div>
+            <div class="rc-cat">Vegetariano</div>
+            <h3>Bowl de garbanzos y palta</h3>
+            <div class="rc-meta">⏱ 20 min · Fácil</div>
+          </a>
+          <a class="rc r3">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&q=72&w=620" alt="Guiso de lentejas" loading="eager"></div>
+            <div class="rc-cat">Guisos</div>
+            <h3>Guiso de lentejas de la abuela</h3>
+            <div class="rc-meta">⏱ 60 min · Fácil</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4 · DEL DÍA A DÍA -->
+      <section class="sec">
+        <div class="sec-head">
+          <h2>Del día a día</h2>
+          <a class="more" href="#">Más historias →</a>
+        </div>
+        <div class="diary">
+          <a class="dpost">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=72&w=400" alt="Feria de productores" loading="eager"></div>
+            <div>
+              <small>2 jun</small>
+              <h3>Feria de productores: mi botín de la semana</h3>
+              <p>Lo que encontré, qué elegí y por qué la verdura de estación cambia todo.</p>
+            </div>
+          </a>
+          <a class="dpost">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=72&w=400" alt="Domingos lentos" loading="eager"></div>
+            <div>
+              <small>28 may</small>
+              <h3>Domingos lentos: mesa, mate y horno</h3>
+              <p>Mi ritual favorito para arrancar la semana sin apuro y con la casa oliendo a pan.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5 · SOBRE JULIETA -->
+      <section class="sec">
+        <div class="about">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&q=72&w=700" alt="Julieta cocinando" loading="eager"></div>
+          <div>
+            <span class="kicker">Sobre mí</span>
+            <h2>Hola, soy Julieta</h2>
+            <p>Cocino para mi familia desde que tengo memoria y este es mi rincón para compartir lo que sale de mi cocina: recetas de todos los días, las de las fiestas, y un poco de la vida que pasa alrededor de la mesa. Sin secretos, sin apuro, como en casa.</p>
+            <div class="sig">Juli</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · NEWSLETTER -->
+      <section class="news">
+        <span class="kicker">Newsletter</span>
+        <h2>Recetas nuevas, a tu correo</h2>
+        <p>Una vez por semana te mando lo último de la cocina. Sin spam, prometido.</p>
+        <form onsubmit="return false">
+          <input type="email" placeholder="tu@correo.com">
+          <button type="submit">Suscribirme</button>
+        </form>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RECIPE PAGE
+       ============================================================ -->
+  <section id="page-recipe" class="page">
+    <div class="wrap">
+
+      <div class="crumbs"><a href="#" onclick="go('home');return false">Inicio</a> <span>›</span> Recetas <span>›</span> Pastas <span>›</span> Pasta casera al pomodoro</div>
+
+      <div class="rhead">
+        <span class="rk">Pastas · Receta de la semana</span>
+        <h1>Pasta casera al pomodoro</h1>
+        <div class="byline">por Julieta · 5 de junio, 2026</div>
+      </div>
+
+      <div class="rmeta">
+        <div class="m"><small>Preparación</small><b>20 min</b></div>
+        <div class="m"><small>Cocción</small><b>25 min</b></div>
+        <div class="m"><small>Total</small><b>45 min</b></div>
+        <div class="m"><small>Porciones</small><b>4</b></div>
+        <div class="m"><small>Dificultad</small><b>Fácil</b></div>
+      </div>
+
+      <div class="rhero photo"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=75&w=1200" alt="Pasta casera al pomodoro" loading="eager"></div>
+
+      <p class="rintro">No hay nada que me devuelva más a la cocina de mi mamá que el olor del tomate cocinándose despacio. Esta pasta es la que hago cuando quiero algo simple pero que abrace. La masa lleva tres ingredientes y la salsa, paciencia.</p>
+
+      <div class="ractions">
+        <button>🔖 Guardar</button>
+        <button>🖨 Imprimir</button>
+        <button>↗ Compartir</button>
+      </div>
+
+      <div class="rbody">
+        <!-- ingredientes -->
+        <aside class="ingr">
+          <h2>Ingredientes</h2>
+          <div class="serv">para 4 porciones</div>
+          <ul>
+            <li>300 g de harina 0000</li>
+            <li>3 huevos</li>
+            <li>1 cucharada de aceite de oliva</li>
+            <li>800 g de tomate triturado</li>
+            <li>2 dientes de ajo</li>
+            <li>1 cebolla chica</li>
+            <li>Albahaca fresca</li>
+            <li>Sal y pimienta</li>
+            <li>Queso parmesano para servir</li>
+          </ul>
+        </aside>
+
+        <!-- preparación -->
+        <div class="steps">
+          <h2>Preparación</h2>
+          <ol>
+            <li>
+              <span class="num"></span>
+              <div>
+                <p>Hacé una corona con la harina sobre la mesada. En el centro poné los huevos y el aceite, y empezá a integrar con un tenedor desde el medio hacia afuera.</p>
+                <div class="sphoto photo"><img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&q=72&w=720" alt="Preparar la masa" loading="eager"></div>
+              </div>
+            </li>
+            <li>
+              <span class="num"></span>
+              <div><p>Amasá unos 10 minutos hasta tener una masa lisa y elástica. Envolvé en film y dejá descansar 30 minutos a temperatura ambiente.</p></div>
+            </li>
+            <li>
+              <span class="num"></span>
+              <div>
+                <p>Mientras, rehogá la cebolla y el ajo en aceite de oliva. Sumá el tomate, salá y dejá cocinar a fuego bajo 20 minutos. Terminá con albahaca.</p>
+                <div class="sphoto photo"><img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&q=72&w=720" alt="Cocinar la salsa" loading="eager"></div>
+              </div>
+            </li>
+            <li>
+              <span class="num"></span>
+              <div><p>Estirá la masa fina, cortá en tiras y herví en abundante agua con sal 2-3 minutos. Mezclá con la salsa, serví con parmesano y más albahaca.</p></div>
+            </li>
+          </ol>
+
+          <div class="tipbox">
+            <b>El tip de Juli</b>
+            Guardá medio pocillo del agua de cocción y sumalo a la salsa: el almidón la vuelve sedosa y hace que se pegue mejor a la pasta.
+          </div>
+        </div>
+      </div>
+
+      <!-- relacionadas -->
+      <section class="sec">
+        <div class="sec-head"><h2>Te puede gustar</h2></div>
+        <div class="grid3">
+          <a class="rc">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=72&w=620" alt="Pizza casera" loading="eager"></div>
+            <div class="rc-cat">Panadería</div>
+            <h3>Pizza casera a la piedra</h3>
+            <div class="rc-meta">⏱ 120 min · Intermedio</div>
+          </a>
+          <a class="rc">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=72&w=620" alt="Torta de frutillas" loading="eager"></div>
+            <div class="rc-cat">Dulces</div>
+            <h3>Torta de frutillas y crema</h3>
+            <div class="rc-meta">⏱ 90 min · Intermedio</div>
+          </a>
+          <a class="rc">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=72&w=620" alt="Bowl de garbanzos" loading="eager"></div>
+            <div class="rc-cat">Vegetariano</div>
+            <h3>Bowl de garbanzos y palta</h3>
+            <div class="rc-meta">⏱ 20 min · Fácil</div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ========== FOOTER (shared) ========== -->
+  <footer class="foot">
+    <div class="foot-inner">
+      <div>
+        <div class="fbrand">Julieta</div>
+        <p style="margin-top:12px;max-width:300px;opacity:.8;font-size:14px">Cocina de todos los días, contada en primera persona. Recetas, historias y la vida alrededor de la mesa.</p>
+        <div class="social"><span>ig</span><span>yt</span><span>pin</span><span>✉</span></div>
+      </div>
+      <div class="col">
+        <h4>Recetas</h4>
+        <a href="#">Entradas</a><a href="#">Pastas</a><a href="#">Carnes</a><a href="#">Vegetariano</a><a href="#">Dulces</a>
+      </div>
+      <div class="col">
+        <h4>El blog</h4>
+        <a href="#">Del día a día</a><a href="#">Sobre mí</a><a href="#">Newsletter</a><a href="#">Contacto</a>
+      </div>
+    </div>
+    <div class="foot-bar">© 2026 Julieta · Hecho con cariño 🤍</div>
+  </footer>
+
+</div>
+
+<script>
+  var GROUPS=['dir','page','view'];
+  function setSeg(group, val){
+    document.querySelectorAll('#'+group+' button').forEach(b=>b.classList.toggle('on', b.dataset.v===val));
+    document.body.dataset[group] = val;
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  GROUPS.forEach(function(g){
+    document.querySelectorAll('#'+g+' button').forEach(b=>b.onclick=()=>setSeg(g,b.dataset.v));
+  });
+  function go(p){ setSeg('page',p); }
+  // optional deep-link: #dir=elegante&page=recipe&view=mobile
+  (function(){
+    var h=location.hash.replace('#','');
+    if(!h) return;
+    h.split('&').forEach(function(kv){
+      if(kv==='bare'){document.body.classList.add('bare');return;}
+      var p=kv.split('='); if(GROUPS.indexOf(p[0])>=0) setSeg(p[0],p[1]);
+    });
+  })();
+</script>
+</body>
+</html>
