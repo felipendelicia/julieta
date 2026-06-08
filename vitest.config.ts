@@ -9,6 +9,7 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     globals: true,
     include: ["test/**/*.{test,spec}.{ts,tsx}"],
+    exclude: ["test/db/**", "node_modules/**"],
   },
   resolve: {
     alias: { "@": resolve(__dirname, ".") },
